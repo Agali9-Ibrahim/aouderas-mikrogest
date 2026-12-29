@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mikrogest
+      POSTGRES_USER: mikrogest
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mikrogest_dev_only}
+    volumes:
+      - mikrogest_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mikrogest -d mikrogest"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "127.0.0.1:5432:5432"
+volumes:
+  mikrogest_pg:
